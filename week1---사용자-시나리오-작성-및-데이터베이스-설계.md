@@ -33,22 +33,22 @@
 
 ## 2. 사용자 시나리오 작성
 ### 2.1. 간단한 순서도
-![순서도](https://github.com/ydhwa/cafe24-project/blob/master/assets/week1/1-flowchart.PNG)
+![순서도](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/1-flowchart.PNG)
 
 기본 요구사항에 따라 간단하게 순서도를 작성해보았다. 고객은 각 행동에 대한 절차가 생기는 반면, 관리자의 경우 절차보다는 기능 위주의 순서도가 나왔다.
 
 ### 2.2. 행동(Action) 정리
-![행동 정리](https://github.com/ydhwa/cafe24-project/blob/master/assets/week1/2-action.PNG)
+![행동 정리](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/2-action.PNG)
 
 작성한 순서도를 토대로 고객과 관리자에 대한 행동들을 정리해보았다. 고객의 경우 회원과 비회원으로 나눌 수 있는데, 회원과 비회원이 공통적으로 수행할 수 있는 기능이 있고 그렇지 않은 기능이 있으므로 이를 화살표로 연결하여 정리하였다. 정리하면서 별도로 필요할 것 같은 행동들이 생겨나서 추가하였다(테두리 없는 사각형).
 
 ### 2.3. Usecase 다이어그램
-![유스케이스 다이어그램](https://github.com/ydhwa/cafe24-project/blob/master/assets/week1/3-usecasediagram.PNG)
+![유스케이스 다이어그램](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/3-usecasediagram.PNG)
 
 정리한 행동을 토대로 조금 더 상세하게 유스케이스 다이어그램을 작성해보았다. 각 행동(기능)들의 공통적인 부분이 있다면 포함관계나 상속관계로 표시하였고, 요구사항에는 포함되지 않았지만 향후 확장을 위해 고려해볼 만한 행동들도 간단하게 표시하였다(테두리 없는 도형).
 
 ### 2.4. Usecase 식별자 표
-![식별자 표](https://github.com/ydhwa/cafe24-project/blob/master/assets/week1/4-identifier.PNG)
+![식별자 표](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/4-identifier.PNG)
 
 유스케이스 다이어그램을 통해 사용자의 행위에 대한 식별자들을 정의하였고, 식별자들을 이용하여 사용자 시나리오를 작성하였다. 식별자 코드에서 C는 Customer(고객), NM은 Not member(비회원), M은 Member(회원), A는 Admin(관리자)을 의미한다.
 
@@ -276,4 +276,44 @@
 <br>
 
 ## 3. 데이터베이스 설계 및 ERD 다이어그램 작성
+### 3.1. 데이터베이스 선택
+어떤 데이터베이스를 선택하면 좋을까? 강의 시간에는 MariaDB와 PostgreSQL에 대해 배웠기 때문에, 두 데이터베이스 중 하나를 선택하고 싶었다. 어느 데이터베이스를 사용하는 것이 서비스 운영에 더 좋을 지 고민하다, 두 데이터베이스의 성능을 비교한 문서([MariaDB vs PostgreSQL](https://optimizdba.com/mariadb-vs-postgresql-know-the-difference-between-the-databases%EF%BB%BF/))를 발견하여 읽어보았다.
+
+문서에서는 다음과 같이 얘기하고 있다.
+
+#### Performance
+- PostgreSQL의 turn-around-time 측면에서 MariaDB보다 좋은 성능을 보였다.
+   > turn-around-time이란 작업의 시작부터 종료에 이르는 시간으로, 작업이 제출되어 결과를 얻을 때까지의 총 소요시간을 말한다.
+- PostgreSQL이 읽기/쓰기에 있어서 빠르므로, 빠른 데이터 접근을 선호하는 기업들이 선호한다.
+   > 빠른 데이터 접근 때문에, 대규모로 데이터가 관리되어야 할 때 PostgreSQL이 MariaDB보다 많이 선호된다.
+
+#### Data type handling
+- 입력 데이터 타입이 지정된 데이터 타입과 일치하지 않을 경우 MariaDB는 경고 메시지와 함께 자동으로 수정하지만, PostgreSQL은 어떤 자동 수정도 하지 않는다.
+- 대신, PostgreSQL은 필요한 데이터 타입이 일치할 때까지 오류를 표시하며 데이터를 승인하지 않는다.
+- PostgreSQL이 데이터 무결성 측면에서 MariaDB보다 엄격하다. MariaDB는 데이터를 입력하는 동안 사용자가 더 조심해야 한다.
+
+#### Features
+- PostgreSQL은 구체화된 뷰, 데이터베이스 성능 최적화에 도움이 되는 Partial Index([주요 DBMS의 특징적인 SQL 기능 비교](https://d2.naver.com/helloworld/907716) 참조)와 같은 고급 기능을 제공하는 반면, MariaDB는 이를 지원하지 않는다.
+- 리플리케이션에 있어서는 MariaDB가 마스터-슬레이브 복제와 마스터-마스터 복제를 지원하는 반면, PostgreSQL은 마스터-슬레이브 복제만 지원한다.
+- PostgreSQL은 JSON과 JSONB를 지원하는 반면, MariaDB는 JSON을 위한 alias를 제공한다.
+   > MariaDB에서도 JSON 형식의 데이터를 사용할 수 있다. 다만, [MariaDB에서는 내부적으로 JSON 데이터가 longtext로 저장된다고 한다.](https://bstar36.tistory.com/359)
+
+#### Size
+- MariaDB가 PostgreSQL에 비해 상당히 작은 크기를 가지고 있다(=가볍다). 따라서 적은 메모리 할당이 되는 가벼운 데이터베이스가 필요하다면 MariaDB가 선호되기도 한다.
+
+#### Partitioning
+- MariaDB는 테이블의 수평 파티셔닝 등 다양한 파티셔닝을 지원하는 반면, PostgreSQL은 테이블의 파티셔닝을 전혀 지원하지 않는다.
+
+
+읽어본 결과, 데이터 접근 성능이나 무결성 등에 비중을 크게 둔다면 PostgreSQL을, 가볍게 사용하고 싶거나 대규모 서비스로의 확장을 편하게 하고 싶다면 MariaDB를 사용하는 것이 좋아보였다. 나는 전자에 비중을 더 두고 싶기 때문에 PostgreSQL을 선택하기로 했다.
+
+
+### 3.2. 데이터베이스 설계
+#### 3.2.1. ERD 다이어그램 - 논리 모델 작성
+![논리 모델](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/5-ERD-logical-model.PNG)
+
+앞서 작성한 사용자 시나리오에 따른 논리 모델이다.
+
+#### 3.2.2. ERD 다이어그램 - 물리 모델 작성
+
 ### 데이터베이스 암복호화 고려해보기
