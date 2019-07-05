@@ -427,4 +427,11 @@ CentOS 6.9에 설치해 뒀던 PostgreSQL에 확장 모듈인 [pgcrypt를 설치
 <br>
 
 ## 참고자료
-- []
+- [네이버 기술 블로그 - 안전한 패스워드 저장](https://d2.naver.com/helloworld/318732)
+- [postgresql encrypt / decrypt](https://stackoverflow.com/questions/12598382/postgresql-encrypt-decrypt)
+- [[postgresql] 확장 모듈 설치](https://jg-seo.tistory.com/39)
+- 개인정보의 암호화 조치 안내서.pdf - 행정자치부 / 한국인터넷진흥원
+- AES가 무작위 대입 공격에 대해 얼마나 안전한가?.pdf - Mohit Arora, Sr. Systems Engineer & Security Architect
+- [UX PRACTICE 14. 유저 시나리오](https://medium.com/@hyey1993/ux-practice-14-%EC%9C%A0%EC%A0%80-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-76a64d6147fc)
+
+- 유스케이스와 UML(인터넷 쇼핑몰 예).pdf
