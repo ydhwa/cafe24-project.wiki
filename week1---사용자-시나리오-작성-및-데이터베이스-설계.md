@@ -368,8 +368,21 @@ O190705-0003
 
 개인정보 암호화에 있어서는 AES(Advanced Encryption Standard) 방식을 사용하는 것이 좋을 것 같았다. 이유는, 
 
-#### 3.2.3. ERD 다이어그램 - 물리 모델 작성
+#### 3.2.3. ERD 다이어그램 - 물리 모델로 표현
+![물리 모델](https://github.com/ydhwa/cafe24-project/blob/master/week1/img/6-ERD-physical-model.PNG)
 
+위에서 고려했던 사항들을 토대로 물리 모델을 작성하며, 데이터 타입들을 확정했다. enum 타입으로 지정할 컬럼은 데이터 타입을 공란으로 두었다.
+
+```
+1. 회원-계정상태 (member.status)
+2. 상품-진열상태 (product.display_status)
+3. 주문-주문상태 (orders.status)
+4. 배송-배송방법 (shipping.method)
+5. 결제-결제수단 (payment.method)
+6. 결제-결제상태 (payment.status)
+7. 상품이미지-상태 (product_image.status)
+8. 쿠폰-할인방법 (coupon.discount_method)
+```
 
 <br>
 
