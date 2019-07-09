@@ -133,7 +133,7 @@
 
 ### 3.2. 관리자(판매자) 측면
 #### 3.2.1. 상품/진열관리
-![상품-진열-관리](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-8-sequence-admin-member-manage.PNG)
+![상품-진열-관리](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-8-sequence-admin-product-manage.PNG)
 
    - **상품 목록 검색 - R**
    - **특정 상품의 상세 조회 - R**
