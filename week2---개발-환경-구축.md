@@ -73,15 +73,21 @@
    - 필수 항목 입력 검사
    - **회원 정보 저장(회원 등록) - C**
 
+---
+
 #### 3.1.2. 로그인
 ![로그인](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-2-sequence-login.PNG)
    - 입력값 유효성 검사
    - **아이디, 패스워드 일치 회원 조회 - R**
 
+---
+
 #### 3.1.3. 상품 조회
 ![상품조회](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-3-sequence-listview.PNG)
    - **조건 검색하여 상품 목록 조회 - R**
    - **특정 상품 상세 조회 - R**
+
+---
 
 #### 3.1.4. 장바구니
 ![장바구니](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-4-sequence-bucket.PNG)
@@ -92,6 +98,8 @@
    - **장바구니에 담긴 상품 수량 수정 - U**
    - **장바구니에 담긴 상품 삭제 - D**
 
+---
+
 #### 3.1.5. 주문 - 회원이 직접구매를 하는 경우
 ![주문-직접-회원](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-5-sequence-direct-orders-member.PNG)
    - **과거에 입력했던 배송지 목록 요청 - R**
@@ -99,6 +107,8 @@
    - 필수 항목 입력 검사
    - **주문 등록 - C**
    - **선택한 상품 주문 목록에 넣음 - C**
+
+---
 
 #### 3.1.6. 주문 - 비회원이 장바구니 구매를 하는 경우
 ![주문-장바구니-비회원](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-6-sequence-bucket-orders-nonmember.PNG)
@@ -109,7 +119,52 @@
    - **선택했던 상품들 주문 목록에 넣음 - C**
    - **선택했던 상품들 장바구니에서 삭제 - D**
 
+---
+
+#### 3.1.7. 주문 조회
+![주문-조회](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-7-sequence-orders-listview.PNG)
+   - **주문내역 목록 검색 - R**
+   - **특정 회원의 주문내역 조회 - R**
+   - 비밀번호 유효성 검증
+   - **비밀번호와 주문번호가 일치하는 주문내역 조회 - R**
+   - **주문번호가 일치하는 주문 상품들 조회 - R**
+
+---
+
 ### 3.2. 관리자(판매자) 측면
+#### 3.2.1. 상품/진열관리
+![상품-진열-관리](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-8-sequence-admin-member-manage.PNG)
+
+   - **상품 목록 검색 - R**
+   - **특정 상품의 상세 조회 - R**
+   - **상품 등록 - C**
+   - 입력값 유효성 검증
+   - **상품 수정 - U**
+   - **상품 삭제 - D**
+   - **옵션 등록 - C**
+   - **등록된 옵션들을 토대로 옵션 품목 생성 - R, C**
+   - **필요 없는 옵션 삭제 - D**
+   - **옵션에 재고 정보 등록 - U**
+
+---
+
+#### 3.2.2. 고객관리
+![고객관리](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-9-sequence-admin-member-manage.PNG)
+
+   - **회원 목록 검색 - R**
+   - **회원 정보 일괄 수정 - U**
+   - **회원 정보 일괄 삭제 - D**
+   - **특정 회원의 상세 조회(장바구니, 주문 내역 등 포함) - R**
+
+---
+
+#### 3.2.3. 주문관리
+![주문관리](https://github.com/ydhwa/cafe24-project/blob/master/week2/img/2-10-sequence-admin-order-manage.PNG)
+
+   - **주문 목록 검색 - R**
+   - **배송 상태 변경 - U**
+   - **주문 상세 정보 조회(배송정보, 결제정보 등 포함) - R**
+   - **주문 품목 조회 - R**
 
 <br>
 
