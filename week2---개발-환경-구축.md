@@ -11,6 +11,7 @@
 - EXERD 데이터베이스와 연동
 - Swagger를 통한 API 목록 명세
 - TDD 사용하여 기본 CRUD 구현 (빌드 시 자동으로 적용되도록)
+- [프로젝트 애플리케이션 저장소](https://github.com/ydhwa/shoppingmall)
 
 <br>
 
