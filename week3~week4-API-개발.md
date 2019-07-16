@@ -41,7 +41,9 @@ POST /api/member/join
          - memberVo: 회원가입에 성공한 회원의 아이디만 담긴 사용자 정보 객체
    - 400: 실패(잘못된 응답)
       - case 1. 필수 입력 사항 입력하지 않음
+         - Validation 지정 메시지
       - case 2. 정규식에 맞지 않는 데이터를 입력함
+         - Validation 지정 메시지
 
 - 실제 동작 코드
 
@@ -121,26 +123,88 @@ POST /api/member/join
    ```
 
 ---
+
 ### 아이디 중복검사 API
 ```
-POST /api/member/login
+POST /api/member/username/{username}
 ```
 - request
-
+   - GET
+   - params
+      - username: 중복 검사를 할 아이디(유저이름)
 
 - response
    - 200: 성공
-      - case1. 로그인 성공
-      - 로그인 실패: 
+      - case1. 중복 아이디 존재
+         - true
+      - case2. 중복 아이디 없음
+         - false
    - 400: 실패(잘못된 응답)
-      - case1. 
+      - case1. 정규식에 맞지 않는 아이디 입력함
+         - Validation 지정 메시지
 
 - 실제 동작 코드
+
+**MemberController.java**
    ```java
+	/**
+	 * 유저네임(=아이디) 중복검사
+	 * 
+	 * @param username 중복검사 할 아이디
+	 * @return 중복검사 결과 (false(unique) / true(duplicated))
+	 */
+	@RequestMapping(value = "/username/{username:[a-zA-Z0-9_]{4,12}}", method = RequestMethod.GET)
+	public ResponseEntity<JSONResult> checkUsername(@PathVariable("username") String username) {
+		Object result = memberService.checkUsernameDuplication(username);
+
+		return ResponseEntity.status(HttpStatus.OK).body(JSONResult.success(result));
+	}
    ```
 
 - Test case 코드
    ```java
+	/**
+	 * 아이디 중복체크 - 중복되는 닉네임이 없음
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testCheckUsernameDuplicationSuccessWithNotDuplicatedUsername() throws Exception {
+		String username = "user02";
+
+		ResultActions resultActions = mockMvc.perform(get("/api/member/username/{username}", username).accept(MediaType.APPLICATION_JSON));
+
+		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")))
+				.andExpect(jsonPath("$.data", is(false)));
+	}
+	/**
+	 * 아이디 중복체크 - 중복되는 닉네임이 있음
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testCheckUsernameDuplicationSuccessWithDuplicatedUsername() throws Exception {
+		String username = "user";
+
+		ResultActions resultActions = mockMvc.perform(get("/api/member/username/{username}", username).accept(MediaType.APPLICATION_JSON));
+		
+		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")))
+		.andExpect(jsonPath("$.data", is(true)));
+	}
+	/**
+	 * 적절하지 않은 형식의 아이디 입력으로 중복체크 실패
+	 * (validation)
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testCheckUsernameDuplicationFailureBecauseInvalidData() throws Exception {
+		String username = "use";
+
+		ResultActions resultActions = mockMvc.perform(get("/api/member/username/{username}", username).accept(MediaType.APPLICATION_JSON));
+		
+		resultActions.andExpect(status().isNotFound()).andDo(print());
+	}
    ```
 
 ---
