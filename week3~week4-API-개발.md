@@ -38,7 +38,9 @@ POST /api/member/join
 - response
    - 200: 성공
       - case 1. 회원가입 성공
-         - memberVo: 회원가입에 성공한 회원의 아이디만 담긴 사용자 정보 객체
+         - true
+      - case 2. 회원가입 실패
+         - false
    - 400: 실패(잘못된 응답)
       - case 1. 필수 입력 사항 입력하지 않음
          - Validation 지정 메시지
