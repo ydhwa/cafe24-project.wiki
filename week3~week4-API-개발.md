@@ -145,7 +145,7 @@ POST /api/member/username/{username}
 
 - 실제 동작 코드
 
-**MemberController.java**
+   **MemberController.java**
    ```java
 	/**
 	 * 유저네임(=아이디) 중복검사
@@ -214,21 +214,119 @@ POST /api/member/username/{username}
 POST /api/member/login
 ```
 - request
-
+   - POST
+   - params
+      - memberVo: 로그인을 시도할 수 있는 최소한의 정보(아이디, 비밀번호)가 담겨 있는 사용자 정보 객체
 
 - response
    - 200: 성공
-      - case1. 로그인 성공
-      - 로그인 실패: 
+      - case 1. 로그인 성공
+         - memberVo: 로그인 한 회원의 기본 정보(회원번호, 아이디, 이름)만 담긴 사용자 정보 객체
+      - case 2. 로그인 실패
+         - null
    - 400: 실패(잘못된 응답)
-      - case1. 
+      - case 1. 아이디나 비밀번호(혹은 둘 다) 입력하지 않아 로그인 실패
+         - Validation 지정 메시지
+      - case 2. 정규식에 맞지 않는 아이디나 비밀번호 입력함
+         - Validation 지정 메시지
 
 - 실제 동작 코드
+
+   **MemberController.java**
    ```java
+	/**
+	 * 로그인
+	 * 
+	 * @param memberVo      로그인 할 최소한의 정보가 담겨 있는 회원 정보 객체
+	 * @param bindingResult 유효성 검사 결과
+	 * @return 로그인에 성공한 회원의 정보
+	 */
+	@RequestMapping(value = "/login", method = RequestMethod.POST)
+	public ResponseEntity<JSONResult> login(@RequestBody @Validated(MemberGroups.Login.class) MemberVo memberVo, BindingResult bindingResult) {
+		// Validation check
+		if (bindingResult.hasErrors()) {
+			List<ObjectError> errorList = bindingResult.getAllErrors();
+			for (ObjectError error : errorList) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(JSONResult.failure(error.getDefaultMessage()));
+			}
+		}
+
+		Object result = memberService.login(memberVo);
+
+		return ResponseEntity.status(HttpStatus.OK).body(JSONResult.success(result));
+	}
    ```
 
 - Test case 코드
    ```java
+	/**
+	 * 로그인 성공 - 아이디와 비밀번호에 맞는 회원이 있음
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testLoginSuccessWithMatchingAccount() throws Exception {
+		MemberVo memberVo = new MemberVo();
+		memberVo.setUsername("user");
+		memberVo.setPassword("asdf1234!");
+
+		ResultActions resultActions = mockMvc.perform(
+				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
+
+		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")))
+				.andExpect(jsonPath("$.data.username", is(memberVo.getUsername())));
+	}
+	/**
+	 * 로그인 실패 - 아이디와 비밀번호에 맞는 회원이 없음
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testLoginSuccessWithNotMatchingAccount() throws Exception {
+		MemberVo memberVo = new MemberVo();
+		memberVo.setUsername("testuser");
+		memberVo.setPassword("asdf1234!");
+
+		ResultActions resultActions = mockMvc.perform(
+				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
+
+		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")))
+				.andExpect(jsonPath("$.data").doesNotExist());
+	}
+	/**
+	 * 아이디나 비밀번호를 입력하지 않아 로그인 실패
+	 * (validation)
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testLoginFailureBecauseMissingData() throws Exception {
+		MemberVo memberVo = new MemberVo();
+		memberVo.setUsername("");
+		memberVo.setPassword("asdf1");
+
+		ResultActions resultActions = mockMvc.perform(
+				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
+
+		resultActions.andExpect(status().isBadRequest()).andDo(print());
+	}
+	/**
+	 * 적절하지 않은 데이터 입력으로 로그인 실패
+	 * (validation)
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testLoginFailureBecauseInvalidData() throws Exception {
+		MemberVo memberVo = new MemberVo();
+		memberVo.setUsername("user1");
+		memberVo.setPassword("asdf1");
+
+		ResultActions resultActions = mockMvc.perform(
+				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
+
+		resultActions.andExpect(status().isBadRequest()).andDo(print());
+	}
    ```
 
 ---
