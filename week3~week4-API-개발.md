@@ -207,6 +207,20 @@ POST /api/member/username/{username}
 	}
    ```
 
+   **MemberService.java**
+   ```java
+	/**
+	 * 유저네임(아이디) 중복 체크
+	 * 
+	 * @param memberVo 아이디만 담겨 있는 회원 정보
+	 * @return 중복 아이디 존재 여부(true/false)
+	 */
+	public Boolean checkUsernameDuplication(String username) {
+		
+		return memberDao.get(username) != null;
+	}
+   ```
+
 - Test case 코드
    ```java
 	/**
@@ -216,7 +230,7 @@ POST /api/member/username/{username}
 	 */
 	@Test
 	public void testCheckUsernameDuplicationSuccessWithNotDuplicatedUsername() throws Exception {
-		String username = "user02";
+		String username = "userB02";
 
 		ResultActions resultActions = mockMvc.perform(get("/api/member/username/{username}", username).accept(MediaType.APPLICATION_JSON));
 
@@ -224,13 +238,13 @@ POST /api/member/username/{username}
 				.andExpect(jsonPath("$.data", is(false)));
 	}
 	/**
-	 * 아이디 중복체크 - 중복되는 닉네임이 있음
+	 * 아이디 중복체크 - 중복되는 아이디가 있음
 	 * 
 	 * @throws Exception
 	 */
 	@Test
 	public void testCheckUsernameDuplicationSuccessWithDuplicatedUsername() throws Exception {
-		String username = "user";
+		String username = "userA01";
 
 		ResultActions resultActions = mockMvc.perform(get("/api/member/username/{username}", username).accept(MediaType.APPLICATION_JSON));
 		
