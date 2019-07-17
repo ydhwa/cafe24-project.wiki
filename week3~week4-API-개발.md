@@ -276,12 +276,12 @@ POST /api/member/login
 - request
    - POST
    - params
-      - memberVo: 로그인을 시도할 수 있는 최소한의 정보(아이디, 비밀번호)가 담겨 있는 사용자 정보 객체
+      - memberVo: 로그인을 시도할 수 있는 최소한의 정보(아이디, 비밀번호)가 담겨 있는 회원 정보 객체
 
 - response
    - 200: 성공
       - case 1. 로그인 성공
-         - memberVo: 로그인 한 회원의 기본 정보(회원번호, 아이디, 이름)만 담긴 사용자 정보 객체
+         - memberVo: 로그인 한 회원의 기본 정보(회원번호, 아이디, 이름)만 담긴 회원 정보 객체
       - case 2. 로그인 실패
          - null
    - 400: 실패(잘못된 응답)
@@ -311,9 +311,23 @@ POST /api/member/login
 			}
 		}
 
-		Object result = memberService.login(memberVo);
+		MemberVo result = memberService.login(memberVo);
 
 		return ResponseEntity.status(HttpStatus.OK).body(JSONResult.success(result));
+	}
+   ```
+
+   **MemberService.java**
+   ```java
+	/**
+	 * 로그인
+	 * 
+	 * @param memberVo username과 password 가 담겨 있는 회원 정보
+	 * @return 로그인에 성공한 회원의 간략한 정보(번호, 아이디, 이름) 
+	 */
+	public MemberVo login(MemberVo memberVo) {
+		
+		return memberDao.get(memberVo);
 	}
    ```
 
@@ -327,7 +341,7 @@ POST /api/member/login
 	@Test
 	public void testLoginSuccessWithMatchingAccount() throws Exception {
 		MemberVo memberVo = new MemberVo();
-		memberVo.setUsername("user");
+		memberVo.setUsername("userA01");
 		memberVo.setPassword("asdf1234!");
 
 		ResultActions resultActions = mockMvc.perform(
@@ -344,8 +358,8 @@ POST /api/member/login
 	@Test
 	public void testLoginSuccessWithNotMatchingAccount() throws Exception {
 		MemberVo memberVo = new MemberVo();
-		memberVo.setUsername("testuser");
-		memberVo.setPassword("asdf1234!");
+		memberVo.setUsername("userA01");
+		memberVo.setPassword("asdf1234@");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
@@ -363,7 +377,7 @@ POST /api/member/login
 	public void testLoginFailureBecauseMissingData() throws Exception {
 		MemberVo memberVo = new MemberVo();
 		memberVo.setUsername("");
-		memberVo.setPassword("asdf1");
+		memberVo.setPassword("asdf1234!");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
@@ -379,8 +393,8 @@ POST /api/member/login
 	@Test
 	public void testLoginFailureBecauseInvalidData() throws Exception {
 		MemberVo memberVo = new MemberVo();
-		memberVo.setUsername("user1");
-		memberVo.setPassword("asdf1");
+		memberVo.setUsername("userA01");
+		memberVo.setPassword("asdf");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member/login").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
