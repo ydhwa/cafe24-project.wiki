@@ -17,9 +17,9 @@
 ## 2. 작업 계획
 API | URI | 예상일정 | 예상소요시간 | 개발일정 | 개발시간 | 작업결과서
 --- | --- | --- | --- | --- | --- | ---
-회원가입 | `POST /api/member` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.16. | 7H | [링크](#회원가입-api)
-아이디<br>중복검사 | `GET /api/member/username/{username}` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.16. | 7H | [링크](#아이디-중복검사-api)
-로그인 | `POST /api/member/login` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.16. | 7H | [링크](#로그인-api)
+회원가입 | `POST /api/member` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.17. | 9H | [링크](#회원가입-api)
+아이디<br>중복검사 | `GET /api/member/username/{username}` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.17. | 9H | [링크](#아이디-중복검사-api)
+로그인 | `POST /api/member/login` | 2019.07.12.~<br>2019.07.15. | 4H | 2019.07.12.~<br>2019.07.17. | 9H | [링크](#로그인-api)
 
 <br>
 
@@ -39,13 +39,15 @@ POST /api/member/join
    - 200: 성공
       - case 1. 회원가입 성공
          - true
-      - case 2. 회원가입 실패
+      - case 2. 회원가입 실패(애매해서 테스트케이스에 넣지 않음)
          - false
    - 400: 실패(잘못된 응답)
       - case 1. 필수 입력 사항 입력하지 않음
          - Validation 지정 메시지
       - case 2. 정규식에 맞지 않는 데이터를 입력함
          - Validation 지정 메시지
+      - case 3. 중복된 아이디로 회원가입을 시도함
+         - 해당 상황에 대한 에러 메시지
 
 - 실제 동작 코드
 
@@ -56,7 +58,7 @@ POST /api/member/join
 	 * 
 	 * @param memberVo      회원가입 할 정보가 담겨 있는 회원 정보 객체
 	 * @param bindingResult 유효성 검사 결과
-	 * @return 회원가입에 성공한 회원의 아이디만 담긴 정보
+	 * @return 회원가입 성공여부(true/false)
 	 */
 	@RequestMapping(value = "", method = RequestMethod.POST)
 	public ResponseEntity<JSONResult> join(@RequestBody @Validated(MemberGroups.Join.class) MemberVo memberVo, BindingResult bindingResult) {
@@ -67,29 +69,71 @@ POST /api/member/join
 				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(JSONResult.failure(error.getDefaultMessage()));
 			}
 		}
+		
+		// DuplicateKeyException
+		try {
+			Boolean result = memberService.join(memberVo);
+			return ResponseEntity.status(HttpStatus.OK).body(JSONResult.success(result));
+		} catch(DuplicateKeyException exception) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(JSONResult.failure("이미 존재하는 아이디로는 회원가입을 할 수 없습니다."));
+		}
+	}
+   ```
 
-		Object result = memberService.join(memberVo);
-
-		return ResponseEntity.status(HttpStatus.OK).body(JSONResult.success(result));
+   **MemberService.java**
+   ```java
+	/**
+	 * 회원가입
+	 * 
+	 * @param memberVo 회원가입 할 고객의 회원 정보
+	 * @return 회원가입 성공여부
+	 */
+	public Boolean join(MemberVo memberVo) {
+		// 남은 데이터 등록(회원번호, 등록일은 데이터베이스 단에서 처리)
+		memberVo.setStatus(MemberStatus.ENABLE);
+		memberVo.setRole(MemberRole.USER);
+		
+		return memberDao.insert(memberVo);
 	}
    ```
 
 - Test case 코드
    ```java
 	/**
-	 * 회원가입 성공
+	 * 회원가입 성공 - 회원 테이블에 정보를 넣는 것까지 성공
 	 * 
 	 * @throws Exception
 	 */
 	@Test
-	public void testJoinSuccess() throws Exception {
-		MemberVo memberVo = new MemberVo("user01", "asdf1234!", "유저1", "1996-09-18", "031-111-1111", "010-1111-1111", "test1@test1.com");
+	public void testJoinSuccessInsertSuccess() throws Exception {
+		MemberVo memberVo = new MemberVo();
+		memberVo.setUsername("userB01");
+		memberVo.setPassword("asdf1234!");
+		memberVo.setName("회원B");
+		memberVo.setBirthDate("1990-01-01");
+		memberVo.setHomeNumber("333-333-3333");
+		memberVo.setPhoneNumber("333-3333-3333");
+		memberVo.setEmail("userB01@test.com");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
 
 		resultActions.andExpect(status().isOk()).andDo(print()).andExpect(jsonPath("$.result", is("success")))
-				.andExpect(jsonPath("$.data.username", is(memberVo.getUsername())));
+				.andExpect(jsonPath("$.data", is(true)));
+	}
+	/**
+	 * 중복된 아이디로 회원가입을 시도하여 회원가입 실패
+	 * 
+	 * @throws Exception
+	 */
+	@Test
+	public void testJoinSuccessInsertFailure() throws Exception {
+		MemberVo memberVo = new MemberVo("userA01", "asdf1234!", "회원B", "1990-01-01", "333-333-3333", "333-3333-3333", "userB01@test.com");
+
+		ResultActions resultActions = mockMvc.perform(
+				post("/api/member").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
+
+		resultActions.andExpect(status().isBadRequest()).andDo(print());
 	}
 	/**
 	 * 필수 입력 사항을 입력하지 않아 회원가입 실패
@@ -99,7 +143,7 @@ POST /api/member/join
 	 */
 	@Test
 	public void testJoinFailureBecauseMissingData() throws Exception {
-		MemberVo memberVo = new MemberVo("user01", "asdf1234!", null, "1996-09-18", "031-111-1111", "010-1111-1111", "test1@test1.com");
+		MemberVo memberVo = new MemberVo("userB01", "asdf1234!", null, "1990-01-01", "333-333-3333", "333-3333-3333", "userB01@test.com");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
@@ -115,7 +159,7 @@ POST /api/member/join
 	 */
 	@Test
 	public void testJoinFailureBecauseInvalidData() throws Exception {
-		MemberVo memberVo = new MemberVo("user01", "1234asdf!", "이름", "1996-09-18", "", "010-1111-111", "test1@test1.com");
+		MemberVo memberVo = new MemberVo("userB01", "asdf1!", "회원B-1", "1990-01-01", null, "333-3333-3333", "userB01@test.com");
 
 		ResultActions resultActions = mockMvc.perform(
 				post("/api/member").contentType(MediaType.APPLICATION_JSON).content(new Gson().toJson(memberVo)));
