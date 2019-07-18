@@ -16,7 +16,7 @@
 
 ## 2. 작업 계획
 ### 고객(구매자) 측면
-API | URI | 예상일정 | 예상<br>시간 | 개발일정 | 개발<br>시간 | 작업<br>결과서
+API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>시간 | 작업<br>결과서
 --- | --- | --- | --- | --- | --- | ---
 회원가입 | `POST /api/members` | 07.12.~<br>07.15. | 4H | 07.12.~<br>07.17. | 9H | [링크](#회원가입-api)
 아이디<br>중복검사 | `GET /api/members/username/{username}` | 07.12.~<br>07.15. | 4H | 07.12.~<br>07.17. | 9H | [링크](#아이디-중복검사-api)
@@ -36,10 +36,10 @@ API | URI | 예상일정 | 예상<br>시간 | 개발일정 | 개발<br>시간 | 
 회원<br>주문목록<br>조회 | `GET /api/orders/member/{username}/page/{pagenumber}` | 07. | H | 07. | H | [링크](#)
 주문<br>상세조회 | `GET /api/orders/{no}` | 07. | H | 07. | H | [링크](#)
 특정<br>주문의<br>상품목록<br>조회 | `GET /api/orders/{no}/products` | 07. | H | 07. | H | [링크](#)
-　　　　|　　　　　　　　　　　|　　　　|　　　|　　　　|　　　|　　　
+　　　　|　　　　　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
 ### 관리자(판매자) 측면
-API | URI | 예상일정 | 예상<br>시간 | 개발일정 | 개발<br>시간 | 작업<br>결과서
+API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>시간 | 작업<br>결과서
 --- | --- | --- | --- | --- | --- | ---
 상품등록 | `POST /api/admin/products` | 07. | H | 07. | H | [링크](#)
 상품조회 | `GET /api/admin/products/page/{pagenumber}` | 07. | H | 07. | H | [링크](#)
@@ -68,7 +68,7 @@ API | URI | 예상일정 | 예상<br>시간 | 개발일정 | 개발<br>시간 | 
 주문수정 | `PUT /api/admin/orders/{no}` | 07. | H | 07. | H | [링크](#)
 주문삭제 | `DELETE /api/admin/orders/{no}` | 07. | H | 07. | H | [링크](#)
 주문품목<br>조회 | `GET /api/admin/product-items/order/{orderno}` | 07. | H | 07. | H | [링크](#)
-　　　　|　　　　　　　　　　　　　　　　　　　　　　　　　|　　　　|　　　|　　　　|　　　|　　　
+　　　　|　　　　　　　　　　　　　　　　　　　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
 <br>
 
