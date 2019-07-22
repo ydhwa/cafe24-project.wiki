@@ -39,7 +39,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 추가(☆) | `POST /categories` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 전부<br>조회 | `GET /categories` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 최상위<br>카테고리<br>조회 | `GET /categories/parents` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
-하위<br>카테고리<br>조회 | `GET /categories/{no}/children` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
+하위<br>카테고리<br>포함한<br>조회 | `GET /categories/{no}/children` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 특정<br>카테고리<br>조회 | `GET /categories/{no}` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 수정(☆) | `PUT /categories` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 삭제(☆) | `DELETE /categories/{no}` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
