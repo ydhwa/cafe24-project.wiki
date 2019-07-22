@@ -24,7 +24,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 회원가입 | `POST /members` | 0712~<br>0715 | 4H | 0712 ~<br>0721 | 11H | [링크](#회원가입-api)
 아이디<br>중복검사 | `GET /members/duplicate?username={username}` | 0712~<br>0715 | 4H | 0712~<br>0721 | 12H | [링크](#아이디-중복검사-api)
 로그인 | `POST /members/login` | 0712~<br>0715 | 4H | 0712~<br>0721 | 11H | [링크](#로그인-api)
-수정<br>(★) | `PUT /members/{no}` | 07 | H | 07 | H | [링크](#)
+수정<br>(★) | `PUT /members` | 07 | H | 07 | H | [링크](#)
 삭제<br>(★) | `DELETE /members/{no}` | 07 | H | 07 | H | [링크](#)
 검색결과<br>조회(☆) | `GET /members?field={field}&keyword={keyword}&offset={offset}&limit={limit}` | 07 | H | 07 | H | [링크](#)
 상세<br>조회(★) | `GET /members/{no}` | 07 | H | 07 | H | [링크](#)
@@ -41,7 +41,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 최상위<br>카테고리<br>조회 | `GET /categories/parents` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 하위<br>카테고리<br>조회 | `GET /categories/{no}/children` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 특정<br>카테고리<br>조회 | `GET /categories/{no}` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
-수정(☆) | `PUT /categories/{no}` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
+수정(☆) | `PUT /categories` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 삭제(☆) | `DELETE /categories/{no}` | 0719~<br>0722 | 5H | 07 | H | [링크](#)
 　　　　|　　　　　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
@@ -51,7 +51,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 추가(☆) | `POST /products` | 07 | H | 07 | H | [링크](#)
 검색결과<br>조회(★) | `GET /products?field={field}&keyword={keyword}&offset={offset}&limit={limit}` | 07 | H | 07 | H | [링크](#)
 상세<br>조회(★) | `GET /products/{no}` | 07 | H | 07 | H | [링크](#)
-수정(☆) | `PUT /products/{no}` | 07 | H | 07 | H | [링크](#)
+수정(☆) | `PUT /products` | 07 | H | 07 | H | [링크](#)
 삭제(☆) | `DELETE /products/{no}` | 07 | H | 07 | H | [링크](#)
 　　　　|　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
@@ -61,7 +61,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 추가 | `POST /buckets` | 07 | H | 07 | H | [링크](#)
 조회<br>(회원) | `GET /buckets/members/{memberno}` | 07 | H | 07 | H | [링크](#)
 조회<br>(비회원) | `GET /buckets/non-members/{identifier}` | 07 | H | 07 | H | [링크](#)
-수량수정 | `PUT /buckets/{no}?quantity={quantity}` | 07 | H | 07 | H | [링크](#)
+수량수정 | `PUT /buckets` | 07 | H | 07 | H | [링크](#)
 삭제 | `DELETE /buckets/{no}` | 07 | H | 07 | H | [링크](#)
 　　　　|　　　　　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
@@ -71,7 +71,7 @@ API | URI | 예상<br>일정 | 예상<br>시간 | 개발<br>일정 | 개발<br>�
 추가 | `POST /orders` | 07 | H | 07 | H | [링크](#)
 검색결과<br>조회(☆) | `GET /orders?field={field}&keyword={keyword}&offset={offset}&limit={limit}` | 07 | H | 07 | H | [링크](#)
 상세조회 | `GET /orders/{no}` | 07 | H | 07 | H | [링크](#)
-수정(☆) | `PUT /orders/{no}` | 07 | H | 07 | H | [링크](#)
+수정(☆) | `PUT /orders` | 07 | H | 07 | H | [링크](#)
 삭제(☆) | `DELETE /orders/{no}` | 07 | H | 07 | H | [링크](#)
 　　　　|　　　　　　　|　　　|　　　|　　　|　　　|　　　
 
