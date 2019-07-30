@@ -168,3 +168,11 @@ Custom Validator를 만드는 과정에서, Groups를 지정해주는 부분이 
 
 ### #3 Validation message
 messages.properties를 작성하고 이에 맞는 메시지를 적용시키려는 시도를 해봤는데, 생각만큼 잘 적용되지 않았다. 내가 아는 방법은 설정 파일 내에 이름으로 접근하는 방법인데, 그 방법을 사용하면 안 되는 상황이었기 때문이다. 여러 고민을 해봤지만, 결국에는 properties 파일을 사용하지 않고 Validator 어노테이션 지정 시 messages 파라미터에 직접 메시지를 지정해주었다.
+
+
+
+<table>
+<tr>
+  <td style="color: red; text-align: center;" width="300">test</td>
+</tr>
+</table>
