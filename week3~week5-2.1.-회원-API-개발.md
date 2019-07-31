@@ -140,7 +140,7 @@ PUT /api/admin/members
 
 </details>
 
-<br><hr><br>
+<br><hr>
 
 ## 회원 API
 ![회원 API](https://github.com/ydhwa/cafe24-project/blob/master/week3-5/swagger-members.PNG?raw=true)
