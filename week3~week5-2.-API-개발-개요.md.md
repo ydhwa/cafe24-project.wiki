@@ -4,6 +4,63 @@
 
 > 배송지와 관련된 기능은 가급적 구현하고 싶었지만, 여건이 충분치 않아 과감하게 제외했다.
 
+## 초기 기능 구상
+> ★: access token에 따라 제공되는 정보를 다르게 만들 예정<br>
+> ☆: 관리자 권한에서만 작동해야 할 것
+
+### 회원
+API | URI
+--- | ---
+회원가입 | `POST /members`
+아이디<br>중복검사 | `GET /members/duplicate?username={username}`
+로그인 | `POST /members/login`
+수정<br>(★) | `PUT /members`
+삭제<br>(★) | `DELETE /members/{no}`
+검색결과<br>조회(☆) | `GET /members?field={field}&keyword={keyword}&offset={offset}&limit={limit}`
+상세<br>조회(★) | `GET /members/{no}`
+배송지<br>목록<br>조회 | `GET /shipping-addresses/members/{memberno}`
+배송지<br>조회 | `GET /shipping-addresses/{no}`
+
+### 카테고리
+API | URI
+--- | ---
+추가(☆) | `POST /categories`
+전부<br>조회 | `GET /categories`
+최상위<br>카테고리<br>조회 | `GET /categories/parents`
+하위<br>카테고리<br>포함한<br>조회 | `GET /categories/{no}/children`
+특정<br>카테고리<br>조회 | `GET /categories/{no}`
+수정(☆) | `PUT /categories`
+삭제(☆) | `DELETE /categories/{no}`
+
+### 상품
+API | URI
+--- | ---
+추가(☆) | `POST /products`
+검색결과<br>조회(★) | `GET /products?field={field}&keyword={keyword}&offset={offset}&limit={limit}`
+상세<br>조회(★) | `GET /products/{no}`
+수정(☆) | `PUT /products`
+삭제(☆) | `DELETE /products/{no}`
+
+### 장바구니
+API | URI
+--- | ---
+추가 | `POST /buckets`
+조회<br>(회원) | `GET /buckets/members/{memberno}`
+조회<br>(비회원) | `GET /buckets/non-members/{identifier}`
+수량수정 | `PUT /buckets`
+삭제 | `DELETE /buckets/{no}`
+
+### 주문
+API | URI
+--- | ---
+추가 | `POST /orders`
+검색결과<br>조회(☆) | `GET /orders?field={field}&keyword={keyword}&offset={offset}&limit={limit}`
+상세조회 | `GET /orders/{no}`
+수정(☆) | `PUT /orders`
+삭제(☆) | `DELETE /orders/{no}`
+
+<br>
+
 ## 총평 및 소감문
 [EXERD 항목](https://github.com/ydhwa/cafe24-project/wiki/week3~week5-1.-EXERD,-%EC%9C%A0%EC%8A%A4%EC%BC%80%EC%9D%B4%EC%8A%A4.md)에 적어놨듯이 개발 중 데이터베이스 변경이 굉장히 잦았다. 따라서, 전체적으로 원래 계획했던 일정보다 상당히 미뤄지게 되었고, 개발을 마쳤다고 명시해놓은 이후에 다시 수정하는 경우도 있었다. 이런 작업으로 인해 정확한 개발시간을 측정할 수 없었음을 미리 밝힌다.
 
