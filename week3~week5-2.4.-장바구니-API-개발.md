@@ -17,7 +17,7 @@
 <summary>내용 보기</summary>
 
 ```
-GET /api/members/{memberno}
+GET /api/buckets/members/{memberno}
 ```
 
 #### 예상일정
@@ -51,7 +51,7 @@ GET /api/members/{memberno}
 <summary>내용 보기</summary>
 
 ```
-GET /api/non-members/{identifier}
+GET /api/buckets/non-members/{identifier}
 ```
 
 #### 예상일정
