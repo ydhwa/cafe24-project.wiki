@@ -272,7 +272,7 @@ public class Enum {
 
 Enum 형식으로 지정해야 하는 여러 상태에 대해 데이터베이스 상에서는 새로운 타입을 생성하는 방식으로 해결하였다. 그리고 Java 코드에서는 Enum으로 표현하였는데, Enum으로 표현한 것을 Mybatis에서 string 타입으로 표현해야 할 필요가 생겨, getValue 메소드를 만들어 값을 표현할 수 있도록 하였다. 위의 코드는 Enum 클래스이고, 다음 코드는 Mabatis에서 enum타입을 문자열로 뽑아내어 데이터를 삽입하는 과정이다. (회원정보 삽입 부분) `${ status.value }` 부분을 보자.
 
-```sql
+```xml
 <insert id="insert" parameterType="membervo">
   <![CDATA[
     insert
