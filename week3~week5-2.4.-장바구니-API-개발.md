@@ -139,8 +139,8 @@ PUT /api/buckets
 | 필수 매개변수 |
 | --- |
 ||
-| <center>**bucketMap**</center> |
-| `body - Map`<br>장바구니에 상품을 수정하기 위한 정보(식별 정보, 수량 정보, 품목 정보)를 담은 객체(BucketItemVo) |
+| <center>**bucketItemVo**</center> |
+| `body - BucketItemVo`<br>장바구니에 상품을 수정하기 위한 정보(식별 정보, 수량 정보, 품목 정보)를 담은 객체(BucketItemVo) |
 
 #### 응답
 | 응답 형태 |
