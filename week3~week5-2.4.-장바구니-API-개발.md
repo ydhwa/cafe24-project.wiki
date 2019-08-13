@@ -125,7 +125,7 @@ POST /api/buckets
 <summary>내용 보기</summary>
 
 ```
-POST /api/buckets
+PUT /api/buckets
 ```
 
 #### 예상일정
